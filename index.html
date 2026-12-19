@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBJECTS OF ME. — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The homepage is one 1440×900 stage laid out exactly like Figma 「A 微调版」,
+     then scaled to fit the window. z-index = Figma layer order. -->
+<div class="home-top" id="homeTop"></div>
+<header class="hero" id="top">
+<main class="stage" id="stage">
+  <div class="obj" data-key="laptop" data-depth="0.6" data-rot="10" style="left:279.7px;top:106.45px;width:820.6px;height:559.1px;z-index:1">
+    <div class="obj-move"><div class="obj-inner"><img class="photo" src="assets/laptop2.png" alt="laptop"></div></div>
+  </div>
+  <div class="obj" data-key="sketch" data-depth="0.9" data-rot="-0.67" style="left:1024.45px;top:440.85px;width:387.1px;height:290.3px;z-index:2">
+    <div class="obj-move"><div class="obj-inner"><img class="photo" src="assets/sketchbook.webp" alt="sketchbook"></div></div>
+  </div>
+  <img class="bag" id="bag" src="assets/bag.webp" alt="bag" style="left:-250.8px;top:-253.35px;width:977.6px;height:708.7px;z-index:3">
+  <div class="obj" data-key="ticket" data-depth="1.3" data-rot="-22" style="left:157.7px;top:213.4px;width:420.6px;height:283.2px;z-index:4">
+    <div class="obj-move"><div class="obj-inner"><img class="photo" src="assets/paris.webp" alt="Paris"></div></div>
+  </div>
+  <div class="obj" data-key="camera" data-depth="1.5" data-rot="-14" style="left:819.4px;top:579.4px;width:261.2px;height:197.2px;z-index:5">
+    <div class="obj-move"><div class="obj-inner"><img class="photo" src="assets/camera.png" alt="camera"></div></div>
+  </div>
+  <div class="obj" data-key="id" data-depth="1.7" data-rot="9" style="left:432.9px;top:547.1px;width:230px;height:145.2px;z-index:6">
+    <div class="obj-move"><div class="obj-inner"><img class="photo" src="assets/idcard.png" alt="ID card"></div></div>
+  </div>
+  <div class="obj" data-key="earphones" data-depth="1.2" data-rot="-48" style="left:997.9px;top:135.55px;width:217.6px;height:279.7px;z-index:7">
+    <div class="obj-move"><div class="obj-inner"><img class="photo" src="assets/earphones.png" alt="earphones"></div></div>
+  </div>
+
+  
+  <h1 class="big-title" id="bigTitle">OBJECTS OF ME.</h1>
+  <div class="scroll-hint mono">SCROLL DOWN ↓</div>
+</main>
+</header>
+
+<!-- ───────── about card (yellow like the ID card) ───────── -->
+<section class="home-about" id="about">
+  <div class="sheet rv">
+    <div class="sheet-bar mono"><i>■</i><span>ABOUT</span><i>■</i></div>
+    <div class="sheet-body">
+      <h2 class="does serif">ZHOU WENTONG does <span class="br">&lt;</span><span id="doesWord">creative coding</span><span class="br">&gt;</span></h2>
+      <div class="sheet-side">
+        <p class="mono intro">An interactive media student exploring the intersection of art, design, and technology through creative experimentation.</p>
+        <div class="loc mono"><span>TOKYO, JAPAN</span><span></span></div>
+        <a class="mono more-link" href="about.html">READ MORE →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── featured works ───────── -->
+<section class="featured" id="featured"></section>
+
+<!-- ───────── category directory ───────── -->
+<section class="directory" id="works">
+  <div class="dir-head mono"><span>WORKS</span><span>HOVER TO PEEK</span></div>
+  <div id="dirList"></div>
+  <img class="peek" id="peek" alt="">
+</section>
+
+<div id="foot"></div>
+<div class="fade"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

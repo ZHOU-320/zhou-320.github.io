@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBJECTS OF ME.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="nav"></div>
+<a class="back" id="back" href="index.html">←</a>
+<main id="work"></main>
+<section class="more" id="more"></section>
+<div id="foot"></div>
+<div class="fade"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("w") || "misty";
+const w = WORKS[id], c = CATS[w.cat];
+document.title = `${w.title} — OBJECTS OF ME.`;
+document.getElementById("nav").outerHTML = navHTML("WORKS");
+const back = document.getElementById("back");
+// ARTWISE is reached from the postcard (→ back to the bag) or from its category (→ back to the category)
+if (w.back && !new URLSearchParams(location.search).has("from")) { back.href = w.back; back.textContent = w.backLabel; }
+else { back.href = `category.html?c=${w.cat}`; back.textContent = `← SEE ALL ${c.title.toUpperCase()}`; }
+
+const imgs = (list, z) => `<div class="imgs ${list.length > 2 ? "n3" : list.length > 1 ? "n2" : ""}">${list.map((s) => `<img src="${s}" alt="" loading="lazy"${z ? ` class="zoom" tabindex="0" role="button" aria-label="${w.title} — enlarge"` : ""}>`).join("")}</div>`;
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches; // GIFs stay still until tapped
+const blockHTML = (b) => {
+  if (b.img) return `<figure class="fig rv${b.half ? " half" : ""}">${imgs(b.img, b.zoom)}${b.cap ? `<figcaption>${b.cap}</figcaption>` : ""}</figure>`;
+  if (b.video) return `<figure class="fig vid rv"><div class="vbox"${b.ratio ? ` style="aspect-ratio:${b.ratio}"` : ""}><video src="${b.video}" poster="${b.poster}" preload="none" playsinline></video><button class="play mono" type="button">${b.play || "▶ PLAY"}</button></div>${b.cap ? `<figcaption>${b.cap}</figcaption>` : ""}</figure>`;
+  if (b.fx) return `<div class="screens fx">${b.fx.map(([s, t, d]) => `<figure class="rv"><img src="${s}" alt="${t}" loading="lazy"><h3>${t}</h3><p>${d}</p></figure>`).join("")}</div>`;
+  if (b.units) return `<div class="units">${b.units.map((u) => `<figure class="unit rv">
+      <img src="${u.img}" alt="${u.alt}" loading="lazy">
+      <img class="fxgif" src="${REDUCE ? u.still : u.gif}" data-gif="${u.gif}" data-still="${u.still}" alt="${u.galt}" loading="lazy"${REDUCE ? ' tabindex="0" role="button"' : ""}>
+      <h3><small>${u.no}</small>${u.t}</h3><p>${u.d}</p></figure>`).join("")}</div>`;
+  if (b.cols) return `<div class="cols ${b.cols.length === 3 ? "n3" : ""}">${b.cols.map(([n, l, t]) => `<div class="rv"><div class="mono">${n ? `<span>${n}</span>` : ""}<span>${l}</span></div><p>${t}</p></div>`).join("")}</div>`;
+  if (b.swatches) return `<div class="swatches rv"><div class="sw">${b.swatches.map((h) => `<div style="background:${h};color:${parseInt(h.slice(1, 3), 16) < 120 ? "#fff" : "#1d1c1a"}">${h}</div>`).join("")}</div></div>`;
+  if (b.pairs) return `<div class="pairs">${b.pairs.map((p) => `<div class="pair rv">
+      <div class="ab"><img src="${p.a}" alt=""><img src="${p.b}" alt=""><span style="left:8px">BEFORE</span><span style="left:calc(50% + 11px)">AFTER</span></div>
+      <h3><small>${p.act}</small>${p.t}</h3><p><b>${p.s}</b>　${p.d}</p></div>`).join("")}</div>`;
+  if (b.screens) return `<div class="screens">${b.screens.map(([s, t, d]) => `<figure class="rv"><img src="${s}" alt="${t}" loading="lazy"><h3>${t}</h3><p>${d}</p></figure>`).join("")}</div>`;
+  if (b.sketch) return `<div class="sketch rv"><img src="${b.sketch}" alt="" loading="lazy"><div class="pal">${b.colors.map((h) => `<div style="background:${h};color:${h === "#ff90e7" ? "#1d1c1a" : "#fff"}">${h[0] === "#" ? h.toUpperCase() : "GRADIENT"}</div>`).join("")}</div></div>`;
+  if (b.vids) return `<div class="vids">${b.vids.map((v) => `<a class="vcard rv" href="https://www.bilibili.com/video/${v.bv}/" target="_blank" rel="noopener">
+      <span class="vimg"><img src="${v.img}" alt="${v.t} のサムネイル" loading="lazy" referrerpolicy="no-referrer"><i class="mono">${v.len}</i></span>
+      <span class="vmeta mono"><span>VLOG${v.no}</span><span>${v.d}</span><span>▶ ${v.views}</span></span>
+      <span class="vt">${v.t}</span></a>`).join("")}</div>`;
+  if (b.todo) return `<div class="todo rv"><div class="empty">TO ADD — ${b.todo}</div></div>`;
+  // text block (label | heading + paragraphs / steps)
+  const steps = b.steps ? `<div class="steps">${b.steps.map(([n, t, d]) => `<div><b>${n}</b><h4>${t}</h4><p>${d}</p></div>`).join("")}</div>` : "";
+  return `<section class="blk rv"><div class="lab mono">${b.label}</div>
+      <div class="head">${b.h ? `<h2>${b.h}</h2>` : ""}</div>
+      <div class="body">${(b.text || []).map((t) => `<p>${t}</p>`).join("")}${b.small ? `<p class="small">${b.small}</p>` : ""}</div>${steps}</section>`;
+};
+
+const head = `<header class="w-head">
+    <h1>${w.title}</h1>${w.en ? `<div class="en">${w.en}</div>` : ""}
+    <div class="sub mono"><span>${w.type}</span><span>${w.year}</span></div>
+    ${w.lead ? `<p class="w-lead">${w.lead}</p>` : ""}
+  </header>`;
+const st = w.stage;
+let html = st
+  ? `<section class="w-stage">${head}
+      <figure class="stage-vid vid"><div class="vbox"><video src="${st.video}" poster="${st.poster}" preload="none" playsinline aria-label="${st.alt}"></video>
+        <button class="play mono" type="button" style="left:${st.at[0]}%;top:${st.at[1]}%">${st.play}</button></div></figure>
+      <p class="stage-lead">${st.lead}</p></section>`
+  : head;
+if (w.status === "full") {
+  const meta = `<dl class="meta">${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  if (!st && w.hero) html += `<div class="w-hero${w.heroFit ? " fit" : ""}"><img src="${w.hero}" alt=""></div>`;
+  const n = w.metaAfter || 0;
+  html += w.blocks.slice(0, n).map(blockHTML).join("") + meta + w.blocks.slice(n).map(blockHTML).join("");
+  if (w.note) html += `<p class="note">${w.note}</p>`;
+} else {
+  html += w.gallery
+    ? `<div class="gallery">${w.gallery.map((s) => `<img class="rv zoom" src="${s}" alt="${w.title}" tabindex="0" role="button" aria-label="${w.title} — enlarge"${(w.upright || []).includes(s) ? " data-upright" : ""}>`).join("")}</div>`
+    : `<div class="todo"><div class="empty">IMAGE — COMING SOON</div></div>`;
+}
+document.getElementById("work").innerHTML = html;
+document.getElementById("work").classList.toggle("framed", !!w.framed); // hairline around screenshots as light as the page
+// demo video: nothing loads until the visitor presses play
+document.querySelectorAll(".vid").forEach((f) => {
+  const v = f.querySelector("video"), b = f.querySelector(".play");
+  b.addEventListener("click", () => {
+    v.controls = true; b.hidden = true;
+    v.play().catch(() => { v.controls = false; b.hidden = false; }); // couldn't start: show the button again
+  });
+});
+// reduced motion: each animation shows a still frame and plays when tapped / Enter
+document.querySelectorAll(".fxgif[tabindex]").forEach((g) => {
+  const toggle = () => { g.src = g.src.endsWith(".gif") ? g.dataset.still : g.dataset.gif; };
+  g.addEventListener("click", toggle);
+  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+});
+
+
+// see more: the other works in the same category (+ featured if the category is small)
+const pool = [...c.works.filter((x) => x !== id), ...SEE_MORE.filter((x) => x !== id && !c.works.includes(x))].slice(0, 3);
+document.getElementById("more").innerHTML = `<h2>see more.</h2><div class="list">${pool.map((x) =>
+  `<a href="work.html?w=${x}${c.works.includes(x) ? "&from=cat" : ""}"><span>${WORKS[x].title}</span><span class="mono">${WORKS[x].type} →</span></a>`).join("")}</div>`;
+document.getElementById("foot").outerHTML = footHTML();
+
+gsap.from(".w-head > *", { y: 36, opacity: 0, duration: 0.9, stagger: 0.07, ease: "power3.out" });
+gsap.from(".w-hero", { y: 60, opacity: 0, duration: 1.1, ease: "power3.out", delay: 0.25 });
+revealOnScroll();
+zoomable(".zoom");
+</script>
+</body>
+</html>

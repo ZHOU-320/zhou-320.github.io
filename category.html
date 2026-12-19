@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBJECTS OF ME.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="nav"></div>
+<a class="back" id="back" href="index.html">← BACK TO BAG</a>
+<header class="cat-head">
+  <div class="cat-title" id="catTitle"></div>
+</header>
+<img class="cat-obj" id="catObj" alt="">
+<section class="grid" id="grid"></section>
+<div id="foot"></div>
+<div class="fade"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("c") || "digital";
+const c = CATS[id];
+document.title = `${c.title} — OBJECTS OF ME.`;
+document.getElementById("nav").outerHTML = navHTML("WORKS");
+document.getElementById("back").href = `index.html#back=${c.key}`;
+document.getElementById("catTitle").innerHTML =
+  `<span class="no">${c.no}</span><h1 class="rv-h">${c.title}</h1><span class="lab mono">${c.label}</span>`;
+
+// the object lands exactly where the homepage left it
+const obj = document.getElementById("catObj");
+function place() {
+  const a = obj.naturalWidth / obj.naturalHeight || 1.4, t = objTarget(a);
+  Object.assign(obj.style, { width: t.w + "px", height: t.h + "px", left: t.cx - t.w / 2 + "px", top: t.cy - t.h / 2 + "px" }); // page coordinates, so a restored scroll position can't push it down
+}
+obj.onload = place; obj.src = c.obj; if (obj.complete) place(); obj.style.position = "absolute";
+addEventListener("resize", place);
+
+document.getElementById("grid").innerHTML = c.works.map((wid, i) => {
+  const w = WORKS[wid];
+  const ph = (w.thumb || w.hero) ? `<img src="${w.thumb || w.hero}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="empty">IMAGE — COMING SOON</div>`;
+  return `<a class="card rv" href="work.html?w=${wid}&from=cat">
+    <div class="ph">${ph}<span class="tag">0${i + 1}</span></div>
+    <div class="row"><span>${w.title}</span><span class="mono">${w.year}</span></div>
+    <div class="row mono" style="margin-top:2px;color:var(--mute)"><span style="font:inherit">${w.type}</span><span>${w.status === "full" ? "VIEW →" : "SOON"}</span></div>
+  </a>`;
+}).join("");
+document.getElementById("foot").outerHTML = footHTML();
+
+gsap.from(".cat-title > *", { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", delay: 0.05 });
+gsap.from([".nav", ".back"], { opacity: 0, duration: 0.6, delay: 0.2 });
+revealOnScroll();
+</script>
+</body>
+</html>

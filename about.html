@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBJECTS OF ME.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="nav"></div>
+<a class="back" href="index.html#back=id">← BACK TO BAG</a>
+<header class="ab-head"><h1><span>About</span><span>me</span></h1></header>
+
+<!-- three stacked folders; tap a tab to bring that folder to the front -->
+<section class="folders" id="folders">
+
+  <article class="folder f-time" data-w="100">
+    <div class="f-tab mono"><i>■</i><span>TIMELINE</span><i>■</i></div>
+    <div class="f-title"><h2>Education &amp; Activities</h2><span class="mono tap">TAP TO VIEW</span></div>
+    <div class="f-body"><div class="f-in">
+      <div class="tbl mono">
+        <div class="tcap">01 / Education</div>
+        <div class="tr th"><span>YEAR</span><span>WHAT</span><span>WHERE</span></div>
+        <div class="tr"><span>2019</span><span>MIDDLE SCHOOL</span><span>Beijing New Talent Academy</span></div>
+        <div class="tr"><span>2022</span><span>HIGH SCHOOL</span><span>Shanghai Wenlai International High School</span></div>
+        <div class="tr"><span>2023</span><span>HIGH SCHOOL — MOVED TO JAPAN</span><span>Tokyo Joshi Gakuen</span></div>
+        <div class="tr"><span>2025 – PRESENT</span><span>INTERACTIVE MEDIA — FACULTY OF ARTS</span><span>Tokyo Polytechnic University</span></div>
+        <div class="tcap">02 / Activities</div>
+        <div class="tr th"><span>YEAR</span><span>ACTIVITY</span><span>ROLE</span></div>
+        <div class="tr"><span>2023</span><span>ART CLUB — COLOR COMPOSITION &amp; EVERYDAY MONSTERS</span><span>MEMBER</span></div>
+        <div class="tr"><span>2023</span><span>ECHO — SOCIAL WELFARE INITIATIVE</span><span>PARTICIPANT</span></div>
+        <div class="tr"><span>2026</span><span>POLYTECH — HEELS, JAZZ, GIRLS' HIP-HOP &amp; K-POP DANCE</span><span>DANCER</span></div>
+        <div class="tr"><span>2026</span><span>JAPANESE LANGUAGE PROFICIENCY TEST (JLPT N1)</span><span>CERTIFIED</span></div>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="folder f-skill" data-w="56">
+    <div class="f-tab mono"><i>■</i><span>SKILLSETS</span><i>■</i></div>
+    <div class="f-title"><h2>Skillsets</h2><span class="mono tap">TAP TO VIEW</span></div>
+    <div class="f-body"><div class="f-in">
+      <div class="skills mono">
+        <div class="grp"><b>DESIGN</b><span>FIGMA</span><span>ADOBE ILLUSTRATOR</span><span>ADOBE PHOTOSHOP</span><span>ADOBE AFTER EFFECTS</span><span>PROCREATE</span></div>
+        <div class="grp"><b>3D &amp; REALTIME</b><span>BLENDER</span><span>TOUCHDESIGNER</span><span>FUSION</span></div>
+        <div class="grp"><b>WEB</b><span>HTML / CSS</span><span>JAVASCRIPT</span><span>GSAP</span><span>WEBFLOW</span></div>
+        <div class="grp"><b>CREATIVE CODE</b><span>PROCESSING</span><span>P5.JS</span></div>
+        <div class="grp"><b>MAKING</b><span>BOOKBINDING / PAPER CRAFT</span><span>PENCIL DRAWING</span><span>PHOTOGRAPHY</span></div>
+      </div>
+      <div class="mono lang-h">LANGUAGES</div>
+      <div class="skills mono langs">
+        <span>CHINESE / NATIVE</span><span>JAPANESE / JLPT N1</span><span>ENGLISH</span>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="folder f-prof" data-w="76">
+    <div class="f-tab mono"><i>■</i><span>PROFILE</span><i>■</i></div>
+    <div class="f-title"><h2>Zhou Wentong</h2><span class="mono tap">TAP TO VIEW</span></div>
+    <div class="f-body"><div class="f-in prof">
+      <div class="prof-left">
+        <h2 class="prof-name">Zhou Wentong</h2>
+        <img class="photo-box" src="assets/me.jpg" alt="Zhou Wentong">
+      </div>
+      <div class="prof-text">
+        <p class="hand">Hi, I'm Wentong.</p>
+        <p class="hand">Born in Beijing, based in Tokyo.<br>I'm an Interactive Media student exploring design, creative coding, and the possibilities of digital experiences.</p>
+        <p class="hand">I love turning ideas into things people can see, feel, and interact with.</p>
+        <p class="hand">I'm currently working towards becoming a creative technologist, bridging art, technology, and advertising.</p>
+      </div>
+      <dl class="contact" id="contact">
+        <div><dt>email</dt><dd><a href="mailto:shuumontou@gmail.com">shuumontou@gmail.com</a></dd></div>
+        <div><dt>instagram</dt><dd><a href="https://www.instagram.com/zh0u_irl/" target="_blank" rel="noopener">@zh0u_irl ↗</a></dd></div>
+      </dl>
+    </div></div>
+  </article>
+</section>
+
+<div id="foot"></div>
+<div class="fade"></div>
+
+<style>
+.ab-head{padding:1.4vw var(--pad) 1.2vw}
+.ab-head h1 span:last-child{grid-column:2}
+.ab-head h1{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);font:300 clamp(56px,6.6vw,110px)/.95 var(--serif);letter-spacing:-.03em}
+.folders{position:relative;padding:0 0 6vw}
+.folder{position:relative;border:var(--dot);border-left:0;margin-top:-1px;box-shadow:0 -10px 24px -18px rgba(0,0,0,.25)}
+.f-time{background:var(--grey)} .f-skill{background:var(--yellow)} .f-prof{background:var(--white)}
+.f-tab{display:flex;justify-content:space-between;padding:7px var(--pad);border-bottom:var(--dot);font-size:11px;cursor:pointer}
+.f-tab i{font-style:normal;font-size:9px}
+.f-title{display:flex;justify-content:space-between;align-items:center;padding:.6vw var(--pad) .8vw;cursor:pointer}
+.f-prof.on .f-title{display:none}
+.f-title h2{font:300 clamp(34px,3.6vw,60px)/1.05 var(--serif);letter-spacing:-.02em}
+.folder.on .tap{opacity:0}
+.f-body{height:0;overflow:hidden}
+.f-in{padding:1.2vw var(--pad) 4vw}
+.tbl .tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);padding:14px 0;border-top:var(--dot);font-size:13px}
+.tbl .th{color:var(--mute);font-size:11px}
+.tbl .tcap{font:300 clamp(22px,2vw,30px) var(--serif);text-transform:none;margin:3vw 0 10px}
+.tbl .tcap:first-child{margin-top:0}
+.tbl .tr:first-child{margin-top:0}
+.todo-row,.draft,.muted{color:var(--mute)}
+.dance{margin-top:4vw;border-top:var(--dot);padding-top:12px}
+.dance-lab{display:flex;justify-content:space-between;font-size:11px}
+.dance-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:1.6vw;align-items:end}
+.video{aspect-ratio:16/9;background:var(--paper)}
+.hand{font:400 clamp(22px,2vw,32px)/1.5 var(--hand)}
+.draft{display:block;font-size:10px;margin-top:8px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--g)}
+.skills .grp{display:flex;flex-direction:column}
+.skills .grp b{font-weight:400;font-size:11px;color:rgba(29,28,26,.55);padding:18px 0 8px}
+.skills span{padding:12px 0;border-top:var(--dot);font-size:13px}
+.lang-h{font-size:11px;color:rgba(29,28,26,.55);margin:3vw 0 8px}
+.langs span{border-top:var(--dot)}
+.prof{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g)}
+.prof-left{grid-column:1}
+.prof-text{grid-column:2 / 4}
+.prof-name{font:300 clamp(28px,2.9vw,48px)/1.05 var(--serif);letter-spacing:-.02em;margin-bottom:1.2vw}
+.photo-box{width:min(100%,21vw);aspect-ratio:4/3;object-fit:cover;background:var(--grey)}
+.prof-text p{margin-bottom:.8em}
+.contact{grid-column:1/-1;margin-top:2vw}
+.contact div{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);border-top:var(--dot);padding:10px 0}
+.contact div:last-child{border-bottom:var(--dot)}
+.contact dt{font:300 clamp(32px,3.4vw,54px)/1.1 var(--serif)}
+.tbl .tr span:nth-child(2){grid-column:span 2}
+.contact dd{grid-column:2 / -1;font:300 20px var(--serif);align-self:center;color:var(--mute)}
+.contact dd a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.contact dd a:hover{text-decoration:none}
+@media (max-width:760px){ .prof,.dance-grid,.skills{grid-template-columns:1fr} .tbl .tr{grid-template-columns:5.2em minmax(0,1.15fr) minmax(0,1fr);gap:12px} .tbl .tr span:nth-child(2){grid-column:auto} .prof > *{grid-column:1 / -1} .prof-text{margin-top:18px} .folder{width:100% !important} }
+</style>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+document.getElementById("nav").outerHTML = navHTML(location.hash === "#contact" ? "CONTACT" : "ABOUT");
+document.getElementById("foot").outerHTML = footHTML();
+const folders = [...document.querySelectorAll(".folder")];
+
+// inactive folders keep their own width (like stacked tabs); the open one spans the page
+function open(f, instant) {
+  folders.forEach((x) => {
+    const on = x === f;
+    x.classList.toggle("on", on);
+    const body = x.querySelector(".f-body");
+    const d = instant ? 0 : 0.7;
+    gsap.to(x, { width: on ? "100%" : x.dataset.w + "%", duration: d, ease: "power3.inOut" });
+    gsap.to(body, { height: on ? "auto" : 0, duration: d, ease: "power3.inOut" });
+    if (on) gsap.fromTo(x.querySelectorAll(".f-in > *"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, delay: instant ? 0.2 : 0.3, ease: "power3.out" });
+  });
+}
+folders.forEach((f) => f.querySelectorAll(".f-tab,.f-title").forEach((el) => el.addEventListener("click", () => { if (!f.classList.contains("on")) open(f); })));
+open(document.querySelector(".f-prof"), true);   // profile (with photo) is the front layer
+if (location.hash === "#contact") setTimeout(() => document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "center" }), 500);
+
+gsap.from(".ab-head span", { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out" });
+gsap.from(".folder", { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", delay: 0.2 });
+</script>
+</body>
+</html>

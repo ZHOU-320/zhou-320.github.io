@@ -1,0 +1,47 @@
+name: Publish OBJECTS OF ME
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Assemble the original site
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp *.html *.css *.js _site/
+          for archive in portfolio-assets-*.zip; do
+            unzip -q "$archive" -d _site
+          done
+          echo "Published file count: $(find _site -type f | wc -l)"
+          test -s _site/index.html
+          test -s _site/assets/idcard.png
+          test -s _site/assets/works/depends/demo.mp4
+          test -s _site/assets/works/sento/demo.mp4
+          test -s _site/assets/vendor/gsap.min.js
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
